@@ -63,3 +63,59 @@ test('a soft problem still renders svg but reports a diagnostic', () => {
   assert.equal(typeof result.diagnostics[0].message, 'string', 'diagnostic should have a message string');
   assert.ok(result.diagnostics[0].message.length > 0, 'diagnostic message should be non-empty');
 });
+
+const SIGN_IN_SOURCE = readFileSync(new URL('fixtures/sign-in.wiremark', import.meta.url), 'utf8');
+const TABLE_SOURCE = `Wireframe w=700 h=200
+  Table
+    TableRow
+      TableCell "Ada"
+      TableCell
+        TextField "Role" select value="Editor"
+      TableCell align=right
+        Button "Edit" outlined
+`;
+
+test('Core 0.3 branching graph keeps all outcomes and merges return captions', () => {
+  const graph = wiremark.toFlowGraph(wiremark.parse(SIGN_IN_SOURCE));
+  assert.equal(graph.nodes.length, 4);
+  assert.equal(graph.edges.length, 8);
+  for (const theme of ['light', 'dark']) {
+    const result = wiremark.render(SIGN_IN_SOURCE, { theme });
+    assert.equal(result.diagnostics.length, 0);
+    assert.ok(result.svg.includes('Sign out / Switch account'));
+    assert.ok(result.svg.includes('Try again'));
+    assert.doesNotMatch(result.svg, /NaN|Infinity/);
+  }
+});
+
+test('Core 0.3 renders nested input and action cells without placeholders', () => {
+  const result = wiremark.render(TABLE_SOURCE);
+  assert.equal(result.diagnostics.length, 0);
+  assert.match(result.svg, />Editor<\/text>/);
+  assert.match(result.svg, />Edit<\/text>/);
+  assert.doesNotMatch(result.svg, />Cell<\/text>/);
+});
+
+test('leaf-child warnings retain line locations through the real preview formatter', () => {
+  const result = wiremark.render('Wireframe\n  Button "Save"\n    Typography "Ignored"\n');
+  assert.ok(result.svg.includes('<svg'));
+  assert.equal(result.diagnostics.length, 1);
+  assert.equal(result.diagnostics[0].loc.line, 2);
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(readFileSync(new URL('../src/main/resources/web/wiremark-ui.js', import.meta.url), 'utf8'), sandbox);
+  const footer = sandbox.window.WiremarkUI.diagnosticsHtml(result.diagnostics);
+  assert.match(footer, /wiremark-diagnostic-warning/);
+  assert.match(footer, /\(line 2\)/);
+});
+
+test('plugin-built bundle matches the upstream browser artifact for new syntax', () => {
+  const upstream = {};
+  vm.createContext(upstream);
+  vm.runInContext(readFileSync(new URL('node_modules/@wiremark/core/dist/wiremark.browser.js', import.meta.url), 'utf8'), upstream);
+  for (const source of [SIGN_IN_SOURCE, TABLE_SOURCE]) {
+    for (const theme of ['light', 'dark']) {
+      assert.equal(wiremark.render(source, { theme }).svg, upstream.wiremark.render(source, { theme }).svg);
+    }
+  }
+});

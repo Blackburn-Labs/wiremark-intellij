@@ -3,12 +3,9 @@
 // loads into JCEF (markdown preview + the *.wiremark split editor); see
 // tasks/PLAN.md "Upstream prerequisite".
 //
-// OPTION-A SWITCHOVER: when @wiremark/core starts shipping a prebuilt
-// dist/wiremark.browser.js (the "option A" upstream change, in flight but not
-// yet published as of 0.0.4), this whole esbuild step can be replaced by a
-// copy of node_modules/@wiremark/core/dist/wiremark.browser.js to the same
-// output path. The Gradle wiring, resource root, and smoke test stay as-is;
-// only ENTRY/this bundling call change. Until then we bundle it ourselves.
+// Core also publishes dist/wiremark.browser.js. A future build simplification
+// could copy that file to the same output path; the current esbuild path and
+// Gradle resource wiring remain covered by the bundle smoke tests.
 //
 // Usage: node build.mjs <outfile>
 //   <outfile> defaults to dist/wiremark.browser.js (for local/`npm run build`).

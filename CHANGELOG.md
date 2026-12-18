@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the bundled `@wiremark/core` rendering engine to 0.3.0.
+
+### Added
+
+- Branching navigation: one action can target multiple frames with `to=#members,#admins` (or `href=`). Flow views show every destination; clicking the action follows the first target.
+- Nested table-cell content: `TableCell` accepts text, buttons, icons, and inputs. Shorthand text remains supported, and `align=left|center|right` aligns cell content. Children under leaf components now produce source-located warnings in the preview footer.
+
+### Fixed
+
+- Flow connectors between the same pair of screens are combined, and their captions stay associated with the correct route while preserving evenly spaced connection points and avoiding unnecessary label detours.
+
+## [0.2.0]
+
 ### Added
 
 - Theme-aware preview: the rendered wireframe now follows the active IDE theme, displaying with a dark palette under dark IDE themes instead of always rendering on a light card. This applies to both the `*.wiremark` split editor and the Markdown preview, and re-renders live when you switch the IDE look-and-feel. (Completes the dark-theme support anticipated in 0.1.1, now that the bundled engine's `theme` render option is wired to IDE-theme detection.)
