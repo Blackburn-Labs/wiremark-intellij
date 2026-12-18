@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-18
+
 ### Changed
 
 - Updated the bundled `@wiremark/core` rendering engine to 0.3.0.
@@ -50,3 +52,9 @@
 - Diagnostics footer and error banner in both preview surfaces.
 - Icon `src=` bridge: resolves project-scoped local icon files referenced from an `Icons` block (path-traversal-safe and sanitized) for the split-editor preview.
 - Marketplace assets: plugin icons and example files.
+
+[Unreleased]: https://github.com/Blackburn-Labs/wiremark-intellij/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/Blackburn-Labs/wiremark-intellij/compare/0.2.0...0.3.0
+[0.2.0]: https://github.com/Blackburn-Labs/wiremark-intellij/compare/0.1.1...0.2.0
+[0.1.1]: https://github.com/Blackburn-Labs/wiremark-intellij/compare/0.1.0...0.1.1
+[0.1.0]: https://github.com/Blackburn-Labs/wiremark-intellij/commits/0.1.0
