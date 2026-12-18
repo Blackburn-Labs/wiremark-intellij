@@ -42,9 +42,9 @@ intellijPlatform {
 // into a self-contained IIFE (global `wiremark`). We build it here so the
 // plugin jar ships /web/wiremark.browser.js, loaded into JCEF at runtime.
 //
-// OPTION-A SWITCHOVER: when @wiremark/core ships a prebuilt browser bundle,
-// only wiremark-web/build.mjs changes (copy instead of esbuild). This Gradle
-// wiring, the resource root, and the smoke test stay the same.
+// Core also ships a prebuilt browser bundle. A future switch to copying that
+// bundle only changes wiremark-web/build.mjs; the Gradle resource wiring and
+// smoke tests stay the same.
 // ---------------------------------------------------------------------------
 
 val wiremarkWebDir = layout.projectDirectory.dir("wiremark-web")
@@ -95,6 +95,7 @@ val testWiremarkBundle by tasks.registering(Exec::class) {
     // dependsOn it), so a lockfile change already reruns this transitively.
     inputs.file(wiremarkWebDir.file("build.mjs"))
     inputs.file(wiremarkWebDir.file("bundle.test.mjs"))
+    inputs.dir(wiremarkWebDir.dir("fixtures"))
     inputs.dir(wiremarkWebDir.dir("node_modules"))
     // No file output of its own; key the up-to-date check on a marker so `check`
     // stays incremental.

@@ -7,8 +7,9 @@ into JCEF (embedded Chromium) to render wireframes client-side -- in the
 Markdown preview and in the `*.wiremark` split editor. No Node runtime is
 required on the user's machine; the bundle runs entirely in the browser engine.
 
-This is "option B" from `tasks/PLAN.md`: because `@wiremark/core` does not yet
-ship a prebuilt browser bundle, we bundle a pinned copy here with esbuild.
+This is "option B" from `tasks/PLAN.md`: we bundle a pinned Core version here
+with esbuild. Core also ships a prebuilt browser bundle; the existing Gradle
+build and smoke tests continue to use this local bundling step.
 
 ## Runtime API contract (read this if you call the bundle)
 
@@ -66,8 +67,8 @@ resource root so `buildPlugin` packages it at the runtime path
 
 ## Switching to upstream (option A)
 
-When `@wiremark/core` publishes a prebuilt `dist/wiremark.browser.js`, drop the
-esbuild step: have `build.mjs` copy
+Core already publishes a prebuilt `dist/wiremark.browser.js`. A future build
+simplification can replace the esbuild step by having `build.mjs` copy
 `node_modules/@wiremark/core/dist/wiremark.browser.js` to the output path
 instead of bundling. The Gradle wiring, resource root, smoke test, and runtime
 path all stay the same. See the comment at the top of `build.mjs`.
